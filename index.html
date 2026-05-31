@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SolarNova - Premium Solar Energy Solutions. Solar panels, inverters, batteries, and complete solar systems for homes and businesses.">
+<meta name="keywords" content="solar energy, solar panels, renewable energy, green energy, solar installation">
+<title>SolarNova – Powering a Sustainable Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #0f2040;
+    --navy3: #162d54;
+    --gold: #f5a623;
+    --gold2: #fbbf24;
+    --gold-light: #fde68a;
+    --teal: #0d9488;
+    --teal-light: #5eead4;
+    --white: #ffffff;
+    --off-white: #f8f9fc;
+    --gray: #94a3b8;
+    --gray-light: #e2e8f0;
+    --text-dark: #0a1628;
+    --text-mid: #334155;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --section-bg: #f8f9fc;
+    --nav-bg: rgba(10,22,40,0.95);
+    --shadow: 0 4px 24px rgba(10,22,40,0.10);
+    --shadow-lg: 0 12px 48px rgba(10,22,40,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  [data-theme="dark"] {
+    --card-bg: #0f2040;
+    --section-bg: #0a1628;
+    --off-white: #0a1628;
+    --white: #162d54;
+    --text-dark: #f1f5f9;
+    --text-mid: #cbd5e1;
+    --text-muted: #94a3b8;
+    --gray-light: #1e3a5f;
+    --shadow: 0 4px 24px rgba(0,0,0,0.35);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.4);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'DM Sans',sans-serif;background:var(--section-bg);color:var(--text-dark);transition:background var(--transition),color var(--transition);overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  ul{list-style:none}
+
+  /* LOADER */
+  #loader{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s,visibility 0.6s}
+  #loader.hide{opacity:0;visibility:hidden}
+  .loader-sun{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--gold),var(--gold2),var(--gold-light),var(--gold));animation:spin 1.2s linear infinite,pulse-sun 1.2s ease-in-out infinite}
+  .loader-rays{position:absolute;width:90px;height:90px;border-radius:50%;border:3px solid transparent;border-top-color:var(--gold);border-right-color:var(--gold2);animation:spin 0.8s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse-sun{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  .loader-text{margin-top:24px;color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;letter-spacing:0.1em;animation:fade-pulse 1.2s ease-in-out infinite}
+  @keyframes fade-pulse{0%,100%{opacity:0.7}50%{opacity:1}}
+
+  /* SCROLL PROGRESS */
+  #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal));z-index:10000;width:0%;transition:width 0.1s linear}
+
+  /* NAVBAR */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid rgba(245,166,35,0.15);transition:all var(--transition)}
+  nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.3)}
+  .nav-container{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white)}
+  [data-theme="dark"] .logo{color:#f1f5f9}
+  .logo span{color:var(--gold)}
+  .logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--teal));border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{color:rgba(255,255,255,0.8);font-size:0.9rem;font-weight:500;letter-spacing:0.02em;transition:color var(--transition);position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width var(--transition)}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-links a:hover::after{width:100%}
+  .nav-actions{display:flex;align-items:center;gap:1rem}
+  .btn-nav{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:8px 20px;border-radius:50px;font-weight:600;font-size:0.85rem;transition:all var(--transition);border:none;cursor:pointer}
+  .btn-nav:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,166,35,0.4)}
+  .theme-toggle{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+  .theme-toggle:hover{background:rgba(245,166,35,0.2);border-color:var(--gold)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:24px;height:2px;background:white;transition:all var(--transition);border-radius:2px}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--navy);padding:1.5rem 2rem;border-bottom:1px solid rgba(245,166,35,0.15);z-index:999}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;color:rgba(255,255,255,0.8);padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.07);font-weight:500}
+  .mobile-menu a:hover{color:var(--gold)}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 50%,var(--navy3) 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f5a623' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.12) 0%,transparent 70%);top:-100px;right:-100px;animation:glow-pulse 4s ease-in-out infinite}
+  .hero-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,0.1) 0%,transparent 70%);bottom:-50px;left:-50px;animation:glow-pulse 4s ease-in-out infinite 2s}
+  @keyframes glow-pulse{0%,100%{transform:scale(1);opacity:0.8}50%{transform:scale(1.1);opacity:1}}
+  .hero-container{max-width:1280px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%;padding-top:70px}
+  .hero-content{z-index:2}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.3);color:var(--gold);padding:8px 16px;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1.5rem;animation:fade-up 0.8s ease both 0.2s}
+  .hero-badge i{animation:spin 3s linear infinite}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;color:white;line-height:1.15;margin-bottom:1.5rem;animation:fade-up 0.8s ease both 0.4s}
+  .hero h1 em{font-style:normal;color:var(--gold);display:block}
+  .hero p{color:rgba(255,255,255,0.7);font-size:1.1rem;line-height:1.8;margin-bottom:2.5rem;max-width:500px;animation:fade-up 0.8s ease both 0.6s}
+  .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;animation:fade-up 0.8s ease both 0.8s}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:14px 32px;border-radius:50px;font-weight:700;font-size:0.95rem;display:inline-flex;align-items:center;gap:8px;transition:all var(--transition);border:none;cursor:pointer;letter-spacing:0.02em}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(245,166,35,0.45)}
+  .btn-outline{background:transparent;color:white;padding:14px 32px;border-radius:50px;font-weight:600;font-size:0.95rem;display:inline-flex;align-items:center;gap:8px;transition:all var(--transition);border:2px solid rgba(255,255,255,0.3);cursor:pointer}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+  .hero-visual{position:relative;z-index:2;animation:fade-up 1s ease both 0.5s}
+  .solar-illustration{position:relative;width:100%;max-width:500px;margin:0 auto}
+  .sun-core{width:120px;height:120px;background:radial-gradient(circle,#fff9c4,var(--gold),#f97316);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);animation:sun-glow 3s ease-in-out infinite;box-shadow:0 0 60px rgba(245,166,35,0.6),0 0 120px rgba(245,166,35,0.3)}
+  @keyframes sun-glow{0%,100%{box-shadow:0 0 60px rgba(245,166,35,0.6),0 0 120px rgba(245,166,35,0.3)}50%{box-shadow:0 0 80px rgba(245,166,35,0.8),0 0 160px rgba(245,166,35,0.5)}}
+  .orbit{position:absolute;border-radius:50%;border:1px solid rgba(245,166,35,0.15);top:50%;left:50%;transform:translate(-50%,-50%)}
+  .orbit1{width:200px;height:200px;animation:orbit-spin 8s linear infinite}
+  .orbit2{width:300px;height:300px;animation:orbit-spin 12s linear infinite reverse}
+  .orbit3{width:400px;height:400px;animation:orbit-spin 16s linear infinite}
+  @keyframes orbit-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .orbit-dot{width:12px;height:12px;border-radius:50%;background:var(--gold2);position:absolute;top:-6px;left:50%;transform:translateX(-50%)}
+  .orbit1 .orbit-dot{background:var(--teal-light)}
+  .orbit2 .orbit-dot{background:var(--gold);width:16px;height:16px;top:-8px}
+  .panel-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;border-radius:50%;overflow:hidden;opacity:0.15}
+  .solar-svg-wrap{height:360px;position:relative;display:flex;align-items:center;justify-content:center}
+  @keyframes fade-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;animation:fade-up 0.8s ease both 1s}
+  .hero-stat{text-align:center;padding:1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;backdrop-filter:blur(10px)}
+  .hero-stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--gold)}
+  .hero-stat-label{font-size:0.75rem;color:rgba(255,255,255,0.6);margin-top:4px}
+  .floating-card{position:absolute;background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:12px 16px;animation:float 4s ease-in-out infinite}
+  .floating-card:nth-child(1){bottom:60px;left:-20px;animation-delay:0s}
+  .floating-card:nth-child(2){top:30px;right:-10px;animation-delay:1.5s}
+  @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-12px)}}
+  .floating-card .fc-label{font-size:0.7rem;color:rgba(255,255,255,0.6)}
+  .floating-card .fc-val{font-size:1rem;font-weight:700;color:white;display:flex;align-items:center;gap:6px}
+  .fc-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-light);animation:pulse-dot 1.5s ease-in-out infinite}
+  @keyframes pulse-dot{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+
+  /* SECTIONS SHARED */
+  section{padding:6rem 2rem}
+  .container{max-width:1280px;margin:0 auto}
+  .section-label{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+  .section-label::before{content:'';width:24px;height:2px;background:var(--gold)}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:700;color:var(--text-dark);line-height:1.25;margin-bottom:1.2rem}
+  .section-title span{color:var(--gold)}
+  .section-sub{color:var(--text-muted);font-size:1.05rem;line-height:1.8;max-width:560px}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+  .reveal.visible{opacity:1;transform:none}
+  .reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.7s ease,transform 0.7s ease}
+  .reveal-left.visible{opacity:1;transform:none}
+  .reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+  .reveal-right.visible{opacity:1;transform:none}
+  .zoom-in{opacity:0;transform:scale(0.9);transition:opacity 0.7s ease,transform 0.7s ease}
+  .zoom-in.visible{opacity:1;transform:scale(1)}
+
+  /* ABOUT */
+  .about{background:var(--off-white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-visual{position:relative}
+  .about-img-wrap{border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--navy),var(--navy3));padding:3rem;box-shadow:var(--shadow-lg)}
+  .about-img-inner{position:relative;z-index:2}
+  .about-sun{width:180px;height:180px;margin:0 auto 1.5rem;position:relative}
+  .about-sun-core{width:100%;height:100%;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--gold2),var(--gold-light),var(--gold));animation:spin 8s linear infinite}
+  .about-sun-inner{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle,#fff9c4,var(--gold));box-shadow:0 0 40px rgba(245,166,35,0.6)}
+  .about-rays{position:absolute;inset:-30px;display:flex;align-items:center;justify-content:center}
+  .ray{position:absolute;width:4px;height:30px;background:linear-gradient(to bottom,var(--gold),transparent);border-radius:2px;transform-origin:center 120px}
+  .about-badge-wrap{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--navy);padding:16px 20px;border-radius:16px;font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(245,166,35,0.4)}
+  .about-badge-num{font-family:'Playfair Display',serif;font-size:2rem;display:block;line-height:1}
+  .about-badge-text{font-size:0.75rem;opacity:0.8}
+  .mission-vision{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+  .mv-card{background:var(--card-bg);padding:1.5rem;border-radius:var(--radius-sm);border:1px solid var(--gray-light);transition:all var(--transition)}
+  .mv-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:var(--shadow)}
+  .mv-icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,rgba(245,166,35,0.15),rgba(13,148,136,0.15));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--gold);margin-bottom:0.8rem}
+  .mv-title{font-weight:700;font-size:0.9rem;margin-bottom:0.5rem;color:var(--text-dark)}
+  .mv-text{font-size:0.85rem;color:var(--text-muted);line-height:1.6}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem}
+  .stat-card{background:var(--card-bg);padding:2rem 1.5rem;border-radius:var(--radius);text-align:center;border:1px solid var(--gray-light);transition:all var(--transition);position:relative;overflow:hidden}
+  .stat-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal))}
+  .stat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1}
+  .stat-label{color:var(--text-muted);font-size:0.85rem;margin-top:0.5rem;font-weight:500}
+
+  /* PRODUCTS */
+  .products{background:var(--section-bg)}
+  .products-header{text-align:center;margin-bottom:4rem}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.8rem}
+  .product-card{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--gray-light);overflow:hidden;transition:all var(--transition);cursor:pointer;position:relative}
+  .product-card::after{content:'';position:absolute;inset:0;border-radius:var(--radius);border:2px solid var(--gold);opacity:0;transition:opacity var(--transition);pointer-events:none}
+  .product-card:hover::after{opacity:1}
+  .product-card:hover{transform:translateY(-10px);box-shadow:0 20px 60px rgba(10,22,40,0.18)}
+  .product-img{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .product-img svg{transition:transform 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+  .product-card:hover .product-img svg{transform:scale(1.07) translateY(-4px)}
+  .product-img-shine{position:absolute;top:-60%;left:-30%;width:60%;height:200%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.06) 50%,transparent 60%);transform:skewX(-15deg);transition:left 0.7s ease;pointer-events:none}
+  .product-card:hover .product-img-shine{left:120%}
+  .product-body{padding:1.5rem}
+  .product-tag{display:inline-block;background:rgba(245,166,35,0.12);color:var(--gold);font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:50px;margin-bottom:0.75rem}
+  .product-name{font-weight:700;font-size:1.05rem;color:var(--text-dark);margin-bottom:0.6rem}
+  .product-desc{font-size:0.875rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.2rem}
+  .product-specs{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  .spec-pill{background:rgba(13,148,136,0.08);color:var(--teal);font-size:0.7rem;font-weight:600;padding:3px 10px;border-radius:50px;border:1px solid rgba(13,148,136,0.2)}
+  .btn-learn{background:transparent;color:var(--teal);border:1.5px solid var(--teal);padding:8px 20px;border-radius:50px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all var(--transition);display:inline-flex;align-items:center;gap:6px}
+  .btn-learn:hover{background:var(--teal);color:white;transform:translateX(4px)}
+
+  /* SERVICES */
+  .services{background:var(--navy);position:relative;overflow:hidden}
+  .services::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f5a623' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .services-header{text-align:center;margin-bottom:4rem}
+  .services-header .section-title,.services-header .section-label{color:white}
+  .services-header .section-sub{color:rgba(255,255,255,0.6)}
+  .services-header .section-label{color:var(--gold)}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .service-card{background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);padding:2rem;transition:all var(--transition);position:relative;overflow:hidden}
+  .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform var(--transition)}
+  .service-card:hover::before{transform:scaleX(1)}
+  .service-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-6px);border-color:rgba(245,166,35,0.3)}
+  .service-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(245,166,35,0.2),rgba(13,148,136,0.2));display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--gold);margin-bottom:1.2rem;transition:all var(--transition)}
+  .service-card:hover .service-icon{background:linear-gradient(135deg,var(--gold),var(--teal));color:white;transform:rotate(5deg)}
+  .service-title{font-weight:700;font-size:1.05rem;color:white;margin-bottom:0.75rem}
+  .service-desc{font-size:0.875rem;color:rgba(255,255,255,0.6);line-height:1.7}
+  .service-steps{margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem}
+  .service-step{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:rgba(255,255,255,0.5)}
+  .service-step i{color:var(--teal-light);font-size:0.75rem}
+
+  /* WHY CHOOSE US */
+  .why{background:var(--off-white)}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .why-card{background:var(--card-bg);border-radius:var(--radius);padding:2rem;border:1px solid var(--gray-light);transition:all var(--transition);text-align:center;position:relative;overflow:hidden}
+  .why-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,166,35,0.05),rgba(13,148,136,0.05));opacity:0;transition:opacity var(--transition)}
+  .why-card:hover::after{opacity:1}
+  .why-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
+  .why-icon-wrap{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(245,166,35,0.15),rgba(13,148,136,0.15));display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1.2rem;transition:all var(--transition);position:relative}
+  .why-card:hover .why-icon-wrap{background:linear-gradient(135deg,var(--gold),var(--teal));color:white}
+  .why-icon-wrap i{color:var(--gold);transition:color var(--transition)}
+  .why-card:hover .why-icon-wrap i{color:white}
+  .why-title{font-weight:700;font-size:1rem;color:var(--text-dark);margin-bottom:0.6rem}
+  .why-desc{font-size:0.875rem;color:var(--text-muted);line-height:1.6}
+
+  /* GALLERY */
+  .gallery{background:var(--section-bg)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:1rem}
+  .gallery-item{border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;position:relative;background:linear-gradient(135deg,var(--navy),var(--navy3));aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+  .gallery-item:first-child{grid-column:span 2;aspect-ratio:16/7}
+  .gallery-item:nth-child(5){grid-column:span 2}
+  .gallery-content{text-align:center;padding:2rem;position:relative;z-index:2}
+  .gallery-icon{font-size:3rem;color:var(--gold);opacity:0.8;margin-bottom:0.5rem;transition:transform var(--transition)}
+  .gallery-label{color:rgba(255,255,255,0.7);font-size:0.85rem;font-weight:600}
+  .gallery-overlay{position:absolute;inset:0;background:rgba(245,166,35,0.8);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--transition)}
+  .gallery-item:hover .gallery-overlay{opacity:1}
+  .gallery-item:hover .gallery-icon{transform:scale(1.2)}
+  .gallery-overlay i{font-size:2.5rem;color:var(--navy)}
+  .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9998;align-items:center;justify-content:center;padding:2rem}
+  .lightbox.open{display:flex}
+  .lightbox-inner{background:var(--navy2);border-radius:var(--radius);overflow:hidden;max-width:800px;width:100%;position:relative;padding:3rem;text-align:center;border:1px solid rgba(245,166,35,0.3)}
+  .lightbox-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,0.1);border:none;color:white;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+  .lightbox-close:hover{background:var(--gold);color:var(--navy)}
+  .lightbox-icon{font-size:5rem;color:var(--gold);margin-bottom:1rem}
+  .lightbox-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:white;margin-bottom:0.5rem}
+  .lightbox-desc{color:rgba(255,255,255,0.6);font-size:0.95rem}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--off-white)}
+  .testimonials-header{text-align:center;margin-bottom:3rem}
+  .testimonial-slider{position:relative;overflow:hidden}
+  .testimonial-track{display:flex;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1)}
+  .testimonial-card{min-width:100%;padding:0 1rem}
+  @media(min-width:768px){.testimonial-card{min-width:50%}.testimonial-track{transform-origin:left}}
+  @media(min-width:1024px){.testimonial-card{min-width:33.333%}}
+  .tcard{background:var(--card-bg);border-radius:var(--radius);padding:2rem;border:1px solid var(--gray-light);height:100%;transition:all var(--transition)}
+  .tcard:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+  .tcard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+  .tcard-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:var(--navy)}
+  .tcard-info{flex:1;margin-left:12px}
+  .tcard-name{font-weight:700;font-size:0.95rem;color:var(--text-dark)}
+  .tcard-role{font-size:0.8rem;color:var(--text-muted)}
+  .tcard-quote-icon{font-size:1.8rem;color:var(--gold);opacity:0.3}
+  .tcard-stars{display:flex;gap:2px;margin-bottom:0.8rem}
+  .tcard-stars i{color:var(--gold);font-size:0.85rem}
+  .tcard-text{font-size:0.9rem;color:var(--text-muted);line-height:1.7;font-style:italic}
+  .slider-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:2rem}
+  .slider-btn{width:44px;height:44px;border-radius:50%;background:var(--card-bg);border:1.5px solid var(--gray-light);color:var(--text-mid);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+  .slider-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .slider-dots{display:flex;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--gray-light);cursor:pointer;transition:all var(--transition)}
+  .dot.active{width:24px;border-radius:4px;background:var(--gold)}
+
+  /* CONTACT */
+  .contact{background:var(--section-bg)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+  .contact-info{padding-top:1rem}
+  .contact-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+  .contact-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(245,166,35,0.15),rgba(13,148,136,0.1));display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gold);flex-shrink:0}
+  .contact-detail-text h4{font-weight:700;font-size:0.95rem;color:var(--text-dark);margin-bottom:4px}
+  .contact-detail-text p{font-size:0.875rem;color:var(--text-muted)}
+  .contact-form-wrap{background:var(--card-bg);border-radius:var(--radius);padding:2.5rem;border:1px solid var(--gray-light);box-shadow:var(--shadow)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-group{margin-bottom:1.2rem}
+  .form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--text-mid);margin-bottom:0.5rem}
+  .form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 16px;border:1.5px solid var(--gray-light);border-radius:var(--radius-sm);background:var(--off-white);color:var(--text-dark);font-family:'DM Sans',sans-serif;font-size:0.9rem;transition:all var(--transition);outline:none}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,0.12)}
+  .form-group input.error,.form-group textarea.error{border-color:#ef4444}
+  .form-group .error-msg{font-size:0.78rem;color:#ef4444;margin-top:4px;display:none}
+  .form-group.has-error .error-msg{display:block}
+  .form-group textarea{resize:vertical;min-height:120px}
+  .btn-submit{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);padding:15px;border-radius:50px;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:all var(--transition);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0.5rem}
+  .btn-submit:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(245,166,35,0.45)}
+  .form-success{display:none;text-align:center;padding:2rem}
+  .form-success i{font-size:3rem;color:var(--teal);margin-bottom:1rem}
+  .form-success h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text-dark);margin-bottom:0.5rem}
+  .form-success p{color:var(--text-muted)}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:rgba(255,255,255,0.7);padding:4rem 2rem 2rem}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;max-width:1280px;margin:0 auto;margin-bottom:3rem}
+  .footer-brand p{font-size:0.875rem;line-height:1.7;margin:1rem 0 1.5rem;max-width:300px}
+  .footer-social{display:flex;gap:0.75rem}
+  .social-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);transition:all var(--transition);font-size:0.9rem}
+  .social-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-3px)}
+  .footer-col h4{color:white;font-weight:700;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1.2rem}
+  .footer-col ul li{margin-bottom:0.6rem}
+  .footer-col ul li a{font-size:0.875rem;color:rgba(255,255,255,0.5);transition:color var(--transition)}
+  .footer-col ul li a:hover{color:var(--gold)}
+  .footer-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.8rem;font-size:0.875rem}
+  .footer-contact-item i{color:var(--gold);margin-top:2px;flex-shrink:0}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;max-width:1280px;margin:0 auto;flex-wrap:wrap;gap:1rem}
+  .footer-bottom p{font-size:0.825rem}
+  .footer-bottom-links{display:flex;gap:1.5rem}
+  .footer-bottom-links a{font-size:0.825rem;color:rgba(255,255,255,0.4);transition:color var(--transition)}
+  .footer-bottom-links a:hover{color:var(--gold)}
+
+  /* BACK TO TOP */
+  #back-to-top{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:1.1rem;cursor:pointer;border:none;box-shadow:0 4px 20px rgba(245,166,35,0.4);transform:translateY(100px);transition:all var(--transition);z-index:999}
+  #back-to-top.visible{transform:translateY(0)}
+  #back-to-top:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 8px 25px rgba(245,166,35,0.5)}
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .hero-container{grid-template-columns:1fr;text-align:center;gap:3rem}
+    .hero p{margin-left:auto;margin-right:auto}
+    .hero-buttons{justify-content:center}
+    .hero-stats{max-width:400px;margin-left:auto;margin-right:auto}
+    .solar-svg-wrap{height:280px}
+    .about-grid{grid-template-columns:1fr;gap:3rem}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery-item:first-child{grid-column:span 2}
+    .gallery-item:nth-child(5){grid-column:span 1}
+  }
+  @media(max-width:768px){
+    section{padding:4rem 1.5rem}
+    .nav-links,.btn-nav{display:none}
+    .hamburger{display:flex}
+    .hero-container{padding:1.5rem;padding-top:70px}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .form-row{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr}
+    .footer-bottom{flex-direction:column;text-align:center}
+  }
+  @media(max-width:480px){
+    .gallery-grid{grid-template-columns:1fr}
+    .gallery-item:first-child,.gallery-item:nth-child(5){grid-column:span 1}
+    .hero-stats{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div style="position:relative;width:90px;height:90px;display:flex;align-items:center;justify-content:center">
+    <div class="loader-sun"></div>
+    <div class="loader-rays"></div>
+  </div>
+  <div class="loader-text">SolarNova</div>
+</div>
+
+<div id="scroll-progress"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-sun"></i></div>
+      Solar<span>Nova</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <a href="#contact" class="btn-nav">Get Free Quote</a>
+      <div class="hamburger" id="hamburger" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-bolt"></i> India's #1 Solar Energy Company</div>
+      <h1>Powering a <em>Sustainable Future</em> with Solar Energy</h1>
+      <p>Harness the limitless power of the sun. Clean, affordable, and reliable solar solutions for homes and businesses — engineered for maximum performance and built to last.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary"><i class="fa-solid fa-file-invoice"></i> Get Free Quote</a>
+        <a href="#products" class="btn-outline"><i class="fa-solid fa-solar-panel"></i> Explore Products</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num" data-count="5000">0</div>
+          <div class="hero-stat-label">Projects Done</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" data-count="98">0</div>
+          <div class="hero-stat-label">% Satisfaction</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" data-count="15">0</div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="solar-illustration">
+        <div class="solar-svg-wrap">
+          <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:460px">
+            <defs>
+              <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff9c4"/>
+                <stop offset="50%" stop-color="#f5a623"/>
+                <stop offset="100%" stop-color="#f97316"/>
+              </radialGradient>
+              <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f5a623" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#162d54"/>
+                <stop offset="100%" stop-color="#0f2040"/>
+              </linearGradient>
+              <linearGradient id="cellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e4080"/>
+                <stop offset="100%" stop-color="#0d2d5e"/>
+              </linearGradient>
+            </defs>
+            <!-- Glow rings -->
+            <circle cx="200" cy="140" r="110" fill="url(#glowGrad)" opacity="0.6">
+              <animate attributeName="r" values="100;120;100" dur="3s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.6;0.9;0.6" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Orbit rings -->
+            <circle cx="200" cy="140" r="90" fill="none" stroke="#f5a623" stroke-width="0.5" opacity="0.2"/>
+            <circle cx="200" cy="140" r="130" fill="none" stroke="#f5a623" stroke-width="0.5" opacity="0.15"/>
+            <!-- Sun rays -->
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8" transform="rotate(45)"><animateTransform attributeName="transform" type="rotate" from="45" to="405" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" opacity="0.7" transform="rotate(90)"><animateTransform attributeName="transform" type="rotate" from="90" to="450" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.6" transform="rotate(135)"><animateTransform attributeName="transform" type="rotate" from="135" to="495" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8" transform="rotate(180)"><animateTransform attributeName="transform" type="rotate" from="180" to="540" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.7" transform="rotate(225)"><animateTransform attributeName="transform" type="rotate" from="225" to="585" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8" transform="rotate(270)"><animateTransform attributeName="transform" type="rotate" from="270" to="630" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <g transform="translate(200,140)">
+              <line x1="0" y1="-65" x2="0" y2="-78" stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.6" transform="rotate(315)"><animateTransform attributeName="transform" type="rotate" from="315" to="675" dur="20s" repeatCount="indefinite"/></line>
+            </g>
+            <!-- Sun -->
+            <circle cx="200" cy="140" r="52" fill="url(#sunGrad)">
+              <animate attributeName="r" values="50;54;50" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Solar panel array -->
+            <g transform="translate(60,230)">
+              <!-- Panel 1 -->
+              <rect x="0" y="0" width="130" height="90" rx="4" fill="url(#panelGrad)" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="0" y1="30" x2="130" y2="30" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="0" y1="60" x2="130" y2="60" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="32" y1="0" x2="32" y2="90" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="65" y1="0" x2="65" y2="90" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="98" y1="0" x2="98" y2="90" stroke="#2a4a7a" stroke-width="1"/>
+              <!-- Cell fills -->
+              <rect x="2" y="2" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="35" y="2" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="68" y="2" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="101" y="2" width="27" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="2" y="32" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="35" y="32" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="68" y="32" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="101" y="32" width="27" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="2" y="62" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <rect x="35" y="62" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <rect x="68" y="62" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <rect x="101" y="62" width="27" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <!-- Shine effect -->
+              <rect x="10" y="5" width="4" height="20" rx="2" fill="white" opacity="0.08"/>
+            </g>
+            <g transform="translate(210,230)">
+              <!-- Panel 2 -->
+              <rect x="0" y="0" width="130" height="90" rx="4" fill="url(#panelGrad)" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="0" y1="30" x2="130" y2="30" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="0" y1="60" x2="130" y2="60" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="32" y1="0" x2="32" y2="90" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="65" y1="0" x2="65" y2="90" stroke="#2a4a7a" stroke-width="1"/>
+              <line x1="98" y1="0" x2="98" y2="90" stroke="#2a4a7a" stroke-width="1"/>
+              <rect x="2" y="2" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="35" y="2" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="68" y="2" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="101" y="2" width="27" height="26" rx="2" fill="url(#cellGrad)" opacity="0.9"/>
+              <rect x="2" y="32" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="35" y="32" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="68" y="32" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="101" y="32" width="27" height="26" rx="2" fill="url(#cellGrad)" opacity="0.8"/>
+              <rect x="2" y="62" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <rect x="35" y="62" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <rect x="68" y="62" width="28" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <rect x="101" y="62" width="27" height="26" rx="2" fill="url(#cellGrad)" opacity="0.7"/>
+              <rect x="10" y="5" width="4" height="20" rx="2" fill="white" opacity="0.08"/>
+            </g>
+            <!-- Energy arrow -->
+            <path d="M200 192 L200 230" stroke="#f5a623" stroke-width="2" stroke-dasharray="4,3" opacity="0.6">
+              <animate attributeName="stroke-dashoffset" values="0;-14" dur="1s" repeatCount="indefinite"/>
+            </path>
+            <!-- Floating energy particles -->
+            <circle cx="160" cy="210" r="3" fill="#f5a623" opacity="0.7">
+              <animate attributeName="cy" values="210;180;210" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="240" cy="200" r="3" fill="#5eead4" opacity="0.7">
+              <animate attributeName="cy" values="200;170;200" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.7;0;0.7" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="200" cy="215" r="2.5" fill="#fbbf24" opacity="0.8">
+              <animate attributeName="cy" values="215;185;215" dur="1.8s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.8;0;0.8" dur="1.8s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          <!-- Floating info cards -->
+          <div class="floating-card" style="position:absolute;bottom:10px;left:0">
+            <div class="fc-label">System Output</div>
+            <div class="fc-val"><div class="fc-dot"></div> 8.4 kW Live</div>
+          </div>
+          <div class="floating-card" style="position:absolute;top:20px;right:0">
+            <div class="fc-label">Energy Saved Today</div>
+            <div class="fc-val"><i class="fa-solid fa-leaf" style="color:#5eead4;font-size:0.75rem"></i> 42.3 kWh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-img-wrap">
+          <div class="about-img-inner">
+            <div class="about-sun">
+              <div class="about-sun-core"></div>
+              <div class="about-sun-inner"></div>
+              <!-- Rays -->
+              <svg viewBox="0 0 180 180" style="position:absolute;inset:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(90,90)">
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#f5a623" stroke-width="3" stroke-linecap="round" transform="rotate(45)"/>
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" transform="rotate(90)"/>
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round" transform="rotate(135)"/>
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#f5a623" stroke-width="3" stroke-linecap="round" transform="rotate(180)"/>
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round" transform="rotate(225)"/>
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" transform="rotate(270)"/>
+                  <line x1="0" y1="-75" x2="0" y2="-90" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" transform="rotate(315)"/>
+                </g>
+              </svg>
+            </div>
+            <div style="text-align:center;margin-top:1rem">
+              <h3 style="font-family:'Playfair Display',serif;color:white;font-size:1.4rem;margin-bottom:0.5rem">Empowering India Since 2009</h3>
+              <p style="color:rgba(255,255,255,0.6);font-size:0.875rem;line-height:1.7">Delivering world-class solar technology to residential, commercial, and industrial clients across the nation.</p>
+            </div>
+          </div>
+          <div class="about-badge-wrap">
+            <span class="about-badge-num">ISO</span>
+            <span class="about-badge-text">9001:2015 Certified</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Driven by Passion for a <span>Greener Earth</span></h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">SolarNova is a leading solar energy solutions provider committed to making clean energy accessible for everyone. With 15+ years of expertise, we've transformed thousands of homes and businesses with intelligent solar systems.</p>
+        <p style="color:var(--text-muted);line-height:1.8">Our certified engineers, cutting-edge products, and unmatched after-sales service make us the most trusted name in solar energy across India.</p>
+        <div class="mission-vision">
+          <div class="mv-card zoom-in">
+            <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="mv-title">Our Mission</div>
+            <div class="mv-text">To accelerate the world's transition to renewable energy through affordable, reliable solar solutions.</div>
+          </div>
+          <div class="mv-card zoom-in" style="transition-delay:0.15s">
+            <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+            <div class="mv-title">Our Vision</div>
+            <div class="mv-text">A world where every household is powered by clean, sustainable solar energy by 2035.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal" style="transition-delay:0s">
+        <div class="stat-num" data-count="5000">0</div>
+        <div class="stat-label"><i class="fa-solid fa-building" style="color:var(--gold);margin-right:6px"></i>Projects Completed</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.1s">
+        <div class="stat-num" data-count="4800">0</div>
+        <div class="stat-label"><i class="fa-solid fa-face-smile" style="color:var(--gold);margin-right:6px"></i>Happy Customers</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.2s">
+        <div class="stat-num" data-count="120">0</div>
+        <div class="stat-label"><i class="fa-solid fa-bolt" style="color:var(--gold);margin-right:6px"></i>MW Energy Generated</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.3s">
+        <div class="stat-num" data-count="85000">0</div>
+        <div class="stat-label"><i class="fa-solid fa-leaf" style="color:var(--gold);margin-right:6px"></i>Tons CO₂ Saved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="products-header">
+      <div class="section-label">Our Products</div>
+      <h2 class="section-title">Complete <span>Solar Solutions</span> for Every Need</h2>
+      <p class="section-sub" style="margin:0 auto">From panels to complete systems — premium quality products engineered for Indian climate conditions and maximum energy yield.</p>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">End-to-End <span>Solar Services</span></h2>
+      <p class="section-sub" style="margin:0 auto;color:rgba(255,255,255,0.6)">From the first site assessment to long-term maintenance, we're with you at every step of your solar journey.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:4rem">
+      <div class="section-label">Why SolarNova</div>
+      <h2 class="section-title">The Smart Choice for <span>Solar Energy</span></h2>
+      <p class="section-sub" style="margin:0 auto">Six reasons why thousands of customers choose SolarNova for their renewable energy journey.</p>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div class="section-label">Our Projects</div>
+      <h2 class="section-title">Installations Across <span>India</span></h2>
+      <p class="section-sub" style="margin:0 auto">A glimpse of our work — from rooftop residential systems to large-scale commercial installations.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="lightbox-icon" id="lbIcon"></div>
+    <div class="lightbox-title" id="lbTitle"></div>
+    <div class="lightbox-desc" id="lbDesc"></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-label">Customer Reviews</div>
+      <h2 class="section-title">What Our Clients <span>Say</span></h2>
+      <p class="section-sub" style="margin:0 auto">Real stories from real customers who made the switch to solar with SolarNova.</p>
+    </div>
+    <div class="testimonial-slider" id="testimonialSlider">
+      <div class="testimonial-track" id="testimonialTrack"></div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideTestimonials(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="slideTestimonials(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Ready to Go <span>Solar?</span></h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:2rem">Get your free site survey and customized solar proposal today. Our experts will design the perfect system for your energy needs and budget.</p>
+        <div class="contact-detail">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="contact-detail-text">
+            <h4>Office Address</h4>
+            <p>42 Solar Park, Hitech City, Hyderabad – 500081, Telangana, India</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="contact-detail-text">
+            <h4>Phone & WhatsApp</h4>
+            <p>+91 98765 43210 | +91 94000 12345</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="contact-detail-text">
+            <h4>Email Us</h4>
+            <p>info@solarnova.in | support@solarnova.in</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="contact-detail-text">
+            <h4>Working Hours</h4>
+            <p>Mon – Sat: 9:00 AM – 6:00 PM IST</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form-wrap">
+          <div id="contactForm">
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;color:var(--text-dark)">Request a Free Quote</h3>
+            <div class="form-row">
+              <div class="form-group" id="fg-name">
+                <label for="fname">Full Name *</label>
+                <input type="text" id="fname" placeholder="Your full name">
+                <div class="error-msg">Please enter your name</div>
+              </div>
+              <div class="form-group" id="fg-email">
+                <label for="femail">Email Address *</label>
+                <input type="email" id="femail" placeholder="your@email.com">
+                <div class="error-msg">Please enter a valid email</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" id="fg-phone">
+                <label for="fphone">Phone Number *</label>
+                <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX">
+                <div class="error-msg">Please enter your phone</div>
+              </div>
+              <div class="form-group">
+                <label for="fservice">Service Needed</label>
+                <select id="fservice" style="width:100%;padding:12px 16px;border:1.5px solid var(--gray-light);border-radius:var(--radius-sm);background:var(--off-white);color:var(--text-dark);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;cursor:pointer">
+                  <option>Residential Solar</option>
+                  <option>Commercial Solar</option>
+                  <option>Industrial Solar</option>
+                  <option>Solar Water Pump</option>
+                  <option>Solar Street Light</option>
+                  <option>AMC / Maintenance</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" id="fg-msg">
+              <label for="fmsg">Your Message *</label>
+              <textarea id="fmsg" placeholder="Tell us about your energy needs, roof size, monthly bill, etc."></textarea>
+              <div class="error-msg">Please enter your message</div>
+            </div>
+            <button class="btn-submit" onclick="submitForm()">
+              <i class="fa-solid fa-paper-plane"></i> Send Request
+            </button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>Request Submitted!</h3>
+            <p>Thank you for reaching out. Our solar expert will contact you within 24 hours with a personalized proposal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:0.5rem">
+        <div class="logo-icon"><i class="fa-solid fa-sun"></i></div>
+        Solar<span>Nova</span>
+      </div>
+      <p>India's trusted solar energy solutions provider. Powering homes and businesses with clean, affordable, and reliable solar technology since 2009.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Project Gallery</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Solar Panels</a></li>
+        <li><a href="#">Hybrid Inverters</a></li>
+        <li><a href="#">Lithium Batteries</a></li>
+        <li><a href="#">Water Pumps</a></li>
+        <li><a href="#">Street Lights</a></li>
+        <li><a href="#">Home Systems</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>42 Solar Park, Hitech City, Hyderabad – 500081</span></div>
+      <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></div>
+      <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@solarnova.in</span></div>
+      <div class="footer-contact-item"><i class="fa-solid fa-clock"></i><span>Mon–Sat: 9 AM – 6 PM</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SolarNova Energy Solutions Pvt. Ltd. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+  // SVG ILLUSTRATIONS for each product
+  const productSVGs = {
+    panel: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#162d54"/></linearGradient>
+        <linearGradient id="panelBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3a6e"/><stop offset="100%" stop-color="#0d2550"/></linearGradient>
+        <linearGradient id="cellG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e4888"/><stop offset="100%" stop-color="#0e2d60"/></linearGradient>
+        <linearGradient id="sunRayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5a623" stop-opacity="0.9"/><stop offset="100%" stop-color="#f5a623" stop-opacity="0"/></linearGradient>
+        <radialGradient id="sunG2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff176"/><stop offset="40%" stop-color="#f5a623"/><stop offset="100%" stop-color="#e67e00"/></radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="320" height="220" fill="url(#skyG)"/>
+      <!-- Sun -->
+      <circle cx="260" cy="38" r="22" fill="url(#sunG2)" filter="url(#glow)" opacity="0.95"/>
+      <line x1="260" y1="6" x2="260" y2="0" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+      <line x1="260" y1="70" x2="260" y2="76" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+      <line x1="228" y1="38" x2="222" y2="38" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+      <line x1="292" y1="38" x2="298" y2="38" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+      <line x1="237" y1="15" x2="233" y2="11" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <line x1="283" y1="61" x2="287" y2="65" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <line x1="283" y1="15" x2="287" y2="11" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <line x1="237" y1="61" x2="233" y2="65" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <!-- Sun rays to panel -->
+      <line x1="248" y1="55" x2="200" y2="100" stroke="url(#sunRayG)" stroke-width="1.5" opacity="0.4"/>
+      <line x1="255" y1="58" x2="160" y2="100" stroke="url(#sunRayG)" stroke-width="1.5" opacity="0.3"/>
+      <line x1="240" y1="55" x2="240" y2="105" stroke="url(#sunRayG)" stroke-width="1.5" opacity="0.35"/>
+      <!-- Ground/mount base -->
+      <rect x="30" y="185" width="260" height="6" rx="3" fill="#1e3a5f"/>
+      <rect x="120" y="168" width="8" height="22" rx="2" fill="#2a4a7a"/>
+      <rect x="192" y="168" width="8" height="22" rx="2" fill="#2a4a7a"/>
+      <!-- Panel frame -->
+      <rect x="50" y="82" width="220" height="90" rx="5" fill="#253f70" stroke="#3a5a9a" stroke-width="1.5"/>
+      <!-- Panel face -->
+      <rect x="54" y="86" width="212" height="82" rx="3" fill="url(#panelBg)"/>
+      <!-- Grid lines H -->
+      <line x1="54" y1="113" x2="266" y2="113" stroke="#2a4a80" stroke-width="0.8"/>
+      <line x1="54" y1="141" x2="266" y2="141" stroke="#2a4a80" stroke-width="0.8"/>
+      <!-- Grid lines V -->
+      <line x1="107" y1="86" x2="107" y2="168" stroke="#2a4a80" stroke-width="0.8"/>
+      <line x1="160" y1="86" x2="160" y2="168" stroke="#2a4a80" stroke-width="0.8"/>
+      <line x1="213" y1="86" x2="213" y2="168" stroke="#2a4a80" stroke-width="0.8"/>
+      <!-- Cells (3x4 grid) -->
+      <rect x="57" y="89" width="47" height="22" rx="2" fill="url(#cellG)"/>
+      <rect x="110" y="89" width="47" height="22" rx="2" fill="url(#cellG)"/>
+      <rect x="163" y="89" width="47" height="22" rx="2" fill="url(#cellG)"/>
+      <rect x="216" y="89" width="47" height="22" rx="2" fill="url(#cellG)"/>
+      <rect x="57" y="116" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.9"/>
+      <rect x="110" y="116" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.9"/>
+      <rect x="163" y="116" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.9"/>
+      <rect x="216" y="116" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.9"/>
+      <rect x="57" y="144" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.8"/>
+      <rect x="110" y="144" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.8"/>
+      <rect x="163" y="144" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.8"/>
+      <rect x="216" y="144" width="47" height="22" rx="2" fill="url(#cellG)" opacity="0.8"/>
+      <!-- Shine overlay -->
+      <rect x="58" y="88" width="6" height="70" rx="3" fill="white" opacity="0.06"/>
+      <rect x="67" y="88" width="2" height="70" rx="1" fill="white" opacity="0.04"/>
+      <!-- Efficiency badge -->
+      <rect x="54" y="194" width="68" height="20" rx="4" fill="#f5a623" opacity="0.95"/>
+      <text x="88" y="208" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">22% Efficiency</text>
+      <!-- Voltage label -->
+      <rect x="198" y="194" width="68" height="20" rx="4" fill="rgba(13,148,136,0.85)"/>
+      <text x="232" y="208" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">550W – 650W</text>
+    </svg>`,
+
+    inverter: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="invBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#0f2040"/></linearGradient>
+        <linearGradient id="invBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1c3560"/><stop offset="100%" stop-color="#0f2345"/></linearGradient>
+        <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d2a50"/><stop offset="100%" stop-color="#071830"/></linearGradient>
+        <linearGradient id="waveG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f5a623" stop-opacity="0"/><stop offset="50%" stop-color="#f5a623"/><stop offset="100%" stop-color="#f5a623" stop-opacity="0"/></linearGradient>
+        <filter id="glowInv"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="320" height="220" fill="url(#invBg)"/>
+      <!-- Wall mount shadow -->
+      <rect x="88" y="30" width="144" height="165" rx="12" fill="#06101f" opacity="0.6" transform="translate(5,5)"/>
+      <!-- Inverter body -->
+      <rect x="88" y="28" width="144" height="162" rx="10" fill="url(#invBody)" stroke="#2a4a7a" stroke-width="1.5"/>
+      <!-- Top handle groove -->
+      <rect x="130" y="32" width="60" height="7" rx="3.5" fill="#0a1e40"/>
+      <!-- Brand bar -->
+      <rect x="88" y="45" width="144" height="22" rx="0" fill="#112040"/>
+      <text x="160" y="61" font-size="11" font-family="DM Sans,sans-serif" font-weight="700" fill="#f5a623" text-anchor="middle" letter-spacing="2">SOLARNOVA</text>
+      <!-- Screen -->
+      <rect x="100" y="74" width="120" height="70" rx="6" fill="url(#screenG)" stroke="#1e4080" stroke-width="1"/>
+      <!-- Screen glow -->
+      <rect x="102" y="76" width="116" height="66" rx="5" fill="#071830" opacity="0.5"/>
+      <!-- Sine wave on screen -->
+      <path d="M108 112 Q116 95 124 112 Q132 129 140 112 Q148 95 156 112 Q164 129 172 112 Q180 95 188 112 Q196 129 204 112 Q212 95 212 112" stroke="url(#waveG)" stroke-width="2.5" fill="none" filter="url(#glowInv)"/>
+      <!-- Screen text -->
+      <text x="160" y="88" font-size="8.5" font-family="DM Sans,sans-serif" fill="#5eead4" text-anchor="middle" opacity="0.9">OUTPUT POWER</text>
+      <text x="160" y="136" font-size="9" font-family="DM Sans,sans-serif" font-weight="700" fill="#f5a623" text-anchor="middle">8.4 kW  |  98.2%</text>
+      <!-- LED indicators -->
+      <circle cx="108" cy="154" r="5" fill="#22c55e" filter="url(#glowInv)"/>
+      <circle cx="122" cy="154" r="5" fill="#22c55e" filter="url(#glowInv)" opacity="0.6"/>
+      <circle cx="136" cy="154" r="5" fill="#f5a623" filter="url(#glowInv)"/>
+      <text x="148" y="158" font-size="7.5" font-family="DM Sans,sans-serif" fill="rgba(255,255,255,0.5)">GRID  BATT  LOAD</text>
+      <!-- Bottom port row -->
+      <rect x="100" y="165" width="120" height="18" rx="4" fill="#0a1a38"/>
+      <rect x="106" y="168" width="18" height="12" rx="2" fill="#0d2550" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="128" y="168" width="18" height="12" rx="2" fill="#0d2550" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="150" y="168" width="18" height="12" rx="2" fill="#0d2550" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="172" y="168" width="18" height="12" rx="2" fill="#0d2550" stroke="#2a4a7a" stroke-width="1"/>
+      <text x="115" y="177" font-size="6" font-family="DM Sans,sans-serif" fill="#5eead4" text-anchor="middle">DC+</text>
+      <text x="137" y="177" font-size="6" font-family="DM Sans,sans-serif" fill="#f87171" text-anchor="middle">DC-</text>
+      <text x="159" y="177" font-size="6" font-family="DM Sans,sans-serif" fill="#f5a623" text-anchor="middle">AC</text>
+      <text x="181" y="177" font-size="6" font-family="DM Sans,sans-serif" fill="#94a3b8" text-anchor="middle">GND</text>
+      <!-- WiFi icon top right -->
+      <path d="M216 34 Q224 28 232 34" stroke="#5eead4" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <path d="M218 39 Q224 33 230 39" stroke="#5eead4" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <circle cx="224" cy="43" r="1.8" fill="#5eead4" opacity="0.9"/>
+      <!-- Energy flow arrows left side -->
+      <text x="20" y="95" font-size="8" font-family="DM Sans,sans-serif" fill="#f5a623" text-anchor="middle" opacity="0.8">SOLAR</text>
+      <text x="20" y="105" font-size="8" font-family="DM Sans,sans-serif" fill="#f5a623" text-anchor="middle" opacity="0.8">IN</text>
+      <line x1="35" y1="100" x2="84" y2="100" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6" marker-end="url(#arr)"/>
+      <!-- Energy flow arrows right side -->
+      <text x="300" y="95" font-size="8" font-family="DM Sans,sans-serif" fill="#5eead4" text-anchor="middle" opacity="0.8">GRID</text>
+      <text x="300" y="105" font-size="8" font-family="DM Sans,sans-serif" fill="#5eead4" text-anchor="middle" opacity="0.8">OUT</text>
+      <line x1="236" y1="100" x2="282" y2="100" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+      <!-- Specs badges -->
+      <rect x="32" y="185" width="68" height="20" rx="4" fill="#f5a623" opacity="0.9"/>
+      <text x="66" y="199" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">MPPT 99%</text>
+      <rect x="220" y="185" width="68" height="20" rx="4" fill="rgba(13,148,136,0.85)"/>
+      <text x="254" y="199" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">3–10 kW</text>
+    </svg>`,
+
+    battery: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="batBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#071225"/><stop offset="100%" stop-color="#0f1e38"/></linearGradient>
+        <linearGradient id="batBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3060"/><stop offset="100%" stop-color="#0d2040"/></linearGradient>
+        <linearGradient id="chargeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#16a34a"/></linearGradient>
+        <linearGradient id="chargeG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f5a623"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+        <filter id="glowGreen"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="320" height="220" fill="url(#batBg)"/>
+      <!-- Shelf/table -->
+      <rect x="20" y="172" width="280" height="8" rx="3" fill="#112038"/>
+      <!-- Battery unit 1 (large, left) -->
+      <rect x="28" y="60" width="115" height="116" rx="8" fill="#0d1e3a" stroke="#1e3a6a" stroke-width="1.5"/>
+      <rect x="28" y="60" width="115" height="112" rx="8" fill="url(#batBody)" stroke="#243c70" stroke-width="1"/>
+      <!-- LiFePO4 label -->
+      <rect x="36" y="68" width="99" height="18" rx="4" fill="#0a1830"/>
+      <text x="85" y="81" font-size="9" font-family="DM Sans,sans-serif" font-weight="700" fill="#5eead4" text-anchor="middle" letter-spacing="1">LiFePO₄</text>
+      <!-- Battery terminal top -->
+      <rect x="68" y="53" width="12" height="10" rx="2" fill="#f5a623"/>
+      <rect x="85" y="53" width="12" height="10" rx="2" fill="#64748b"/>
+      <!-- Charge level display -->
+      <rect x="36" y="92" width="99" height="40" rx="5" fill="#070f20"/>
+      <!-- Charge bar bg -->
+      <rect x="42" y="102" width="87" height="14" rx="7" fill="#0d1a30"/>
+      <!-- Charge bar fill 78% -->
+      <rect x="42" y="102" width="68" height="14" rx="7" fill="url(#chargeG)" filter="url(#glowGreen)"/>
+      <text x="85" y="120" font-size="8" font-family="DM Sans,sans-serif" fill="#22c55e" text-anchor="middle" font-weight="700">78% CHARGED</text>
+      <!-- Cell stack visualization -->
+      <rect x="36" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <rect x="59" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <rect x="82" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <rect x="105" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <text x="85" y="155" font-size="7.5" font-family="DM Sans,sans-serif" fill="rgba(255,255,255,0.4)" text-anchor="middle">CELL STACK</text>
+      <!-- Capacity label -->
+      <text x="85" y="170" font-size="9.5" font-family="DM Sans,sans-serif" font-weight="700" fill="#f5a623" text-anchor="middle">10 kWh</text>
+      <!-- Battery unit 2 (right) -->
+      <rect x="177" y="60" width="115" height="116" rx="8" fill="url(#batBody)" stroke="#243c70" stroke-width="1"/>
+      <rect x="185" y="68" width="99" height="18" rx="4" fill="#0a1830"/>
+      <text x="234" y="81" font-size="9" font-family="DM Sans,sans-serif" font-weight="700" fill="#5eead4" text-anchor="middle" letter-spacing="1">LiFePO₄</text>
+      <rect x="217" y="53" width="12" height="10" rx="2" fill="#f5a623"/>
+      <rect x="234" y="53" width="12" height="10" rx="2" fill="#64748b"/>
+      <rect x="185" y="92" width="99" height="40" rx="5" fill="#070f20"/>
+      <rect x="191" y="102" width="87" height="14" rx="7" fill="#0d1a30"/>
+      <!-- Second battery 45% -->
+      <rect x="191" y="102" width="39" height="14" rx="7" fill="url(#chargeG2)"/>
+      <text x="234" y="120" font-size="8" font-family="DM Sans,sans-serif" fill="#f5a623" text-anchor="middle" font-weight="700">45% CHARGED</text>
+      <rect x="185" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <rect x="208" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <rect x="231" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <rect x="254" y="140" width="19" height="22" rx="2" fill="#0d2040" stroke="#1e3a6a" stroke-width="1"/>
+      <text x="234" y="155" font-size="7.5" font-family="DM Sans,sans-serif" fill="rgba(255,255,255,0.4)" text-anchor="middle">CELL STACK</text>
+      <text x="234" y="170" font-size="9.5" font-family="DM Sans,sans-serif" font-weight="700" fill="#f5a623" text-anchor="middle">10 kWh</text>
+      <!-- Connecting cable -->
+      <path d="M143 130 Q160 130 160 130 Q177 130 177 130" stroke="#f5a623" stroke-width="2" stroke-dasharray="5,3" opacity="0.5"/>
+      <!-- Bottom badges -->
+      <rect x="32" y="185" width="68" height="20" rx="4" fill="#f5a623" opacity="0.9"/>
+      <text x="66" y="199" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">6000 Cycles</text>
+      <rect x="220" y="185" width="68" height="20" rx="4" fill="rgba(13,148,136,0.85)"/>
+      <text x="254" y="199" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">BMS Protected</text>
+    </svg>`,
+
+    pump: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="pumpBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#061420"/><stop offset="100%" stop-color="#0a2030"/></linearGradient>
+        <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+        <linearGradient id="fieldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#166534"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#pumpBg)"/>
+      <!-- Sky gradient -->
+      <rect width="320" height="100" fill="#071a2e"/>
+      <!-- Sun -->
+      <circle cx="270" cy="35" r="20" fill="#f5a623" opacity="0.9"/>
+      <circle cx="270" cy="35" r="28" fill="#f5a623" opacity="0.1"/>
+      <!-- Small solar panel on pole -->
+      <rect x="30" y="20" width="70" height="45" rx="4" fill="#162d54" stroke="#2a4a7a" stroke-width="1.5"/>
+      <line x1="30" y1="35" x2="100" y2="35" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="30" y1="50" x2="100" y2="50" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="53" y1="20" x2="53" y2="65" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="77" y1="20" x2="77" y2="65" stroke="#1e3a6a" stroke-width="0.8"/>
+      <rect x="33" y="23" width="18" height="10" rx="1" fill="#1e4888" opacity="0.9"/>
+      <rect x="56" y="23" width="18" height="10" rx="1" fill="#1e4888" opacity="0.9"/>
+      <rect x="80" y="23" width="17" height="10" rx="1" fill="#1e4888" opacity="0.9"/>
+      <rect x="33" y="37" width="18" height="10" rx="1" fill="#1e4888" opacity="0.85"/>
+      <rect x="56" y="37" width="18" height="10" rx="1" fill="#1e4888" opacity="0.85"/>
+      <rect x="80" y="37" width="17" height="10" rx="1" fill="#1e4888" opacity="0.85"/>
+      <!-- Pole -->
+      <rect x="62" y="65" width="6" height="40" rx="2" fill="#2a4a7a"/>
+      <!-- Pump body -->
+      <rect x="120" y="80" width="80" height="50" rx="8" fill="#1a3a6e" stroke="#2a5090" stroke-width="1.5"/>
+      <circle cx="160" cy="105" r="18" fill="#0d2550" stroke="#2a4a7a" stroke-width="1.5"/>
+      <circle cx="160" cy="105" r="10" fill="#1a3a6e"/>
+      <!-- Fan blades -->
+      <path d="M160 95 L163 102 L160 100 Z" fill="#f5a623" opacity="0.8"/>
+      <path d="M170 105 L163 108 L165 105 Z" fill="#f5a623" opacity="0.8"/>
+      <path d="M160 115 L157 108 L160 110 Z" fill="#f5a623" opacity="0.8"/>
+      <path d="M150 105 L157 102 L155 105 Z" fill="#f5a623" opacity="0.8"/>
+      <!-- Pump pipes -->
+      <rect x="100" y="100" width="22" height="10" rx="3" fill="#2a4a7a"/>
+      <rect x="198" y="100" width="22" height="10" rx="3" fill="#2a4a7a"/>
+      <!-- Water pipe down to well -->
+      <rect x="155" y="130" width="10" height="45" rx="3" fill="#2a4a7a"/>
+      <!-- Water well -->
+      <ellipse cx="160" cy="175" rx="28" ry="10" fill="#0ea5e9" opacity="0.4"/>
+      <rect x="132" y="168" width="56" height="12" rx="0" fill="none" stroke="#2a4a7a" stroke-width="1.5"/>
+      <!-- Water flow animation area -->
+      <path d="M220 105 Q240 105 250 90 Q260 75 260 120" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="6,4" opacity="0.7"/>
+      <!-- Farm field -->
+      <rect x="0" y="140" width="320" height="80" fill="url(#fieldG)" opacity="0.35"/>
+      <!-- Crop rows -->
+      <line x1="0" y1="152" x2="320" y2="152" stroke="#15803d" stroke-width="1" opacity="0.5"/>
+      <line x1="0" y1="163" x2="320" y2="163" stroke="#15803d" stroke-width="1" opacity="0.5"/>
+      <line x1="0" y1="174" x2="320" y2="174" stroke="#15803d" stroke-width="1" opacity="0.4"/>
+      <!-- Water droplets -->
+      <ellipse cx="255" cy="128" rx="3" ry="4" fill="#38bdf8" opacity="0.8"/>
+      <ellipse cx="248" cy="135" rx="2.5" ry="3.5" fill="#38bdf8" opacity="0.7"/>
+      <ellipse cx="263" cy="133" rx="2" ry="3" fill="#38bdf8" opacity="0.6"/>
+      <!-- Badges -->
+      <rect x="32" y="188" width="72" height="20" rx="4" fill="#f5a623" opacity="0.9"/>
+      <text x="68" y="202" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">0.5–15 HP</text>
+      <rect x="216" y="188" width="72" height="20" rx="4" fill="rgba(13,148,136,0.85)"/>
+      <text x="252" y="202" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">MNRE Approved</text>
+    </svg>`,
+
+    streetlight: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="nightBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#020c1b"/><stop offset="100%" stop-color="#071428"/></linearGradient>
+        <radialGradient id="lightCone" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.5"/><stop offset="100%" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moonG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#nightBg)"/>
+      <!-- Stars -->
+      <circle cx="30" cy="20" r="1" fill="white" opacity="0.7"/>
+      <circle cx="80" cy="10" r="1.2" fill="white" opacity="0.9"/>
+      <circle cx="140" cy="25" r="0.8" fill="white" opacity="0.6"/>
+      <circle cx="200" cy="12" r="1" fill="white" opacity="0.8"/>
+      <circle cx="260" cy="30" r="1.2" fill="white" opacity="0.7"/>
+      <circle cx="290" cy="8" r="0.8" fill="white" opacity="0.5"/>
+      <circle cx="50" cy="45" r="0.8" fill="white" opacity="0.5"/>
+      <circle cx="110" cy="38" r="1" fill="white" opacity="0.6"/>
+      <!-- Moon -->
+      <circle cx="280" cy="28" r="14" fill="url(#moonG)" opacity="0.85"/>
+      <circle cx="287" cy="22" r="11" fill="#020c1b" opacity="0.9"/>
+      <!-- Road -->
+      <rect x="0" y="168" width="320" height="52" fill="#0f1a2e"/>
+      <line x1="0" y1="194" x2="320" y2="194" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="20,15"/>
+      <!-- Pole -->
+      <rect x="158" y="80" width="8" height="95" rx="3" fill="#1e3a6e"/>
+      <!-- Arm -->
+      <path d="M162 80 Q162 60 200 60" stroke="#1e3a6e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <!-- Solar panel on top of pole -->
+      <rect x="130" y="36" width="64" height="36" rx="4" fill="#162d54" stroke="#2a4a7a" stroke-width="1.5"/>
+      <line x1="130" y1="48" x2="194" y2="48" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="130" y1="60" x2="194" y2="60" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="152" y1="36" x2="152" y2="72" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="172" y1="36" x2="172" y2="72" stroke="#1e3a6a" stroke-width="0.8"/>
+      <rect x="133" y="38" width="16" height="9" rx="1" fill="#1e4888"/>
+      <rect x="154" y="38" width="16" height="9" rx="1" fill="#1e4888"/>
+      <rect x="175" y="38" width="16" height="9" rx="1" fill="#1e4888"/>
+      <rect x="133" y="51" width="16" height="9" rx="1" fill="#1e4888" opacity="0.85"/>
+      <rect x="154" y="51" width="16" height="9" rx="1" fill="#1e4888" opacity="0.85"/>
+      <rect x="175" y="51" width="16" height="9" rx="1" fill="#1e4888" opacity="0.85"/>
+      <!-- Light fixture -->
+      <rect x="186" y="54" width="48" height="20" rx="5" fill="#1a3060" stroke="#2a4a7a" stroke-width="1"/>
+      <!-- LED array in fixture -->
+      <rect x="190" y="57" width="40" height="14" rx="3" fill="#fde68a" opacity="0.95"/>
+      <circle cx="197" cy="64" r="3.5" fill="white" opacity="0.9"/>
+      <circle cx="210" cy="64" r="3.5" fill="white" opacity="0.9"/>
+      <circle cx="223" cy="64" r="3.5" fill="white" opacity="0.9"/>
+      <!-- Light cone -->
+      <path d="M190 74 L155 168 L265 168 L230 74 Z" fill="url(#lightCone)"/>
+      <!-- Road illuminated area -->
+      <ellipse cx="210" cy="190" rx="55" ry="12" fill="#fde68a" opacity="0.08"/>
+      <!-- Second pole far right -->
+      <rect x="300" y="100" width="6" height="75" rx="2" fill="#1e3a6e" opacity="0.6"/>
+      <path d="M303 100 Q303 85 285 85" stroke="#1e3a6e" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <rect x="271" y="78" width="28" height="12" rx="3" fill="#1a3060" opacity="0.6"/>
+      <rect x="273" y="80" width="24" height="8" rx="2" fill="#fde68a" opacity="0.3"/>
+      <!-- Badges -->
+      <rect x="32" y="188" width="68" height="20" rx="4" fill="#f5a623" opacity="0.9"/>
+      <text x="66" y="202" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">Motion Sensor</text>
+      <rect x="220" y="188" width="68" height="20" rx="4" fill="rgba(13,148,136,0.85)"/>
+      <text x="254" y="202" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">5-yr Warranty</text>
+    </svg>`,
+
+    heater: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="heatBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#0d1e35"/></linearGradient>
+        <linearGradient id="tubeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e4080"/><stop offset="100%" stop-color="#0d2550"/></linearGradient>
+        <linearGradient id="hotWaterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
+        <linearGradient id="tankG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3060"/><stop offset="100%" stop-color="#0d2040"/></linearGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#heatBg)"/>
+      <!-- Roof surface -->
+      <rect x="0" y="48" width="320" height="10" rx="0" fill="#1a2e50" opacity="0.6"/>
+      <!-- Sun -->
+      <circle cx="270" cy="28" r="18" fill="#f5a623" opacity="0.9"/>
+      <circle cx="270" cy="28" r="26" fill="#f5a623" opacity="0.1"/>
+      <!-- Evacuated tube collector frame -->
+      <rect x="30" y="58" width="175" height="90" rx="6" fill="#162d54" stroke="#2a4a7a" stroke-width="1.5"/>
+      <!-- Collector header -->
+      <rect x="30" y="58" width="175" height="14" rx="6" fill="#1e3a6e"/>
+      <text x="117" y="69" font-size="8" font-family="DM Sans,sans-serif" fill="#94a3b8" text-anchor="middle" letter-spacing="1">EVACUATED TUBE COLLECTOR</text>
+      <!-- Individual tubes (10 tubes) -->
+      <rect x="38" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="55" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="72" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="89" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="106" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="123" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="140" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="157" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <rect x="174" y="74" width="13" height="68" rx="6" fill="url(#tubeG)" stroke="#2a4a7a" stroke-width="1"/>
+      <!-- Tube inner glow (hot) -->
+      <rect x="41" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.25"/>
+      <rect x="58" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.25"/>
+      <rect x="75" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.2"/>
+      <rect x="92" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.25"/>
+      <rect x="109" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.2"/>
+      <rect x="126" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.25"/>
+      <rect x="143" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.2"/>
+      <rect x="160" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.25"/>
+      <rect x="177" y="77" width="7" height="62" rx="3" fill="#f97316" opacity="0.2"/>
+      <!-- Pipe connection to tank -->
+      <rect x="205" y="70" width="10" height="8" rx="2" fill="#2a4a7a"/>
+      <rect x="215" y="65" width="6" height="60" rx="2" fill="#2a4a7a"/>
+      <!-- Water Storage Tank -->
+      <rect x="222" y="52" width="70" height="98" rx="12" fill="url(#tankG)" stroke="#2a4a7a" stroke-width="1.5"/>
+      <!-- Tank water level -->
+      <rect x="226" y="90" width="62" height="56" rx="0" fill="#f97316" opacity="0.12"/>
+      <rect x="222" y="86" width="70" height="8" rx="0" fill="#f97316" opacity="0.15"/>
+      <!-- Temperature indicator -->
+      <rect x="234" y="60" width="46" height="22" rx="4" fill="#070f20"/>
+      <text x="257" y="69" font-size="7.5" font-family="DM Sans,sans-serif" fill="#94a3b8" text-anchor="middle">TEMP</text>
+      <text x="257" y="79" font-size="11" font-family="DM Sans,sans-serif" font-weight="700" fill="#f97316" text-anchor="middle">72°C</text>
+      <!-- Heat waves -->
+      <path d="M238 96 Q244 90 250 96 Q256 102 262 96" stroke="#f97316" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <path d="M242 108 Q248 102 254 108 Q260 114 266 108" stroke="#f97316" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+      <!-- Output pipe -->
+      <rect x="286" y="90" width="20" height="8" rx="3" fill="#2a4a7a"/>
+      <circle cx="306" cy="94" r="5" fill="#38bdf8" opacity="0.7"/>
+      <!-- Sun rays to tubes -->
+      <line x1="260" y1="44" x2="130" y2="74" stroke="#f5a623" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+      <line x1="255" y1="46" x2="80" y2="74" stroke="#f5a623" stroke-width="1" stroke-dasharray="4,4" opacity="0.25"/>
+      <!-- Badges -->
+      <rect x="28" y="162" width="72" height="20" rx="4" fill="#f5a623" opacity="0.9"/>
+      <text x="64" y="176" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">100–500 Litres</text>
+      <rect x="220" y="162" width="72" height="20" rx="4" fill="rgba(220,38,38,0.7)"/>
+      <text x="256" y="176" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">80% Bill Savings</text>
+    </svg>`,
+
+    homesystem: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="homeBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#061420"/><stop offset="100%" stop-color="#0a1e30"/></linearGradient>
+        <linearGradient id="skyHome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c2040"/><stop offset="100%" stop-color="#0a1628"/></linearGradient>
+        <linearGradient id="wallG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3060"/><stop offset="100%" stop-color="#0f2040"/></linearGradient>
+        <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2040"/><stop offset="100%" stop-color="#071428"/></linearGradient>
+        <linearGradient id="cellHome" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a4080"/><stop offset="100%" stop-color="#0d2550"/></linearGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#homeBg)"/>
+      <rect width="320" height="130" fill="url(#skyHome)"/>
+      <!-- Sun + clouds -->
+      <circle cx="265" cy="32" r="18" fill="#f5a623" opacity="0.85"/>
+      <ellipse cx="220" cy="55" rx="22" ry="10" fill="rgba(255,255,255,0.06)"/>
+      <ellipse cx="240" cy="52" rx="18" ry="8" fill="rgba(255,255,255,0.05)"/>
+      <!-- Ground -->
+      <rect x="0" y="158" width="320" height="62" fill="#071628"/>
+      <!-- Path/driveway -->
+      <path d="M140 220 L160 158 L170 158 L190 220 Z" fill="#0d2040" opacity="0.5"/>
+      <!-- House structure -->
+      <!-- Foundation -->
+      <rect x="55" y="155" width="195" height="8" rx="0" fill="#0a1e38"/>
+      <!-- Walls -->
+      <rect x="60" y="105" width="190" height="58" rx="3" fill="url(#wallG)"/>
+      <!-- Door -->
+      <rect x="140" y="122" width="30" height="41" rx="3" fill="#0a1628"/>
+      <circle cx="167" cy="143" r="2.5" fill="#f5a623"/>
+      <!-- Windows -->
+      <rect x="75" y="115" width="35" height="28" rx="3" fill="#0a1a35" stroke="#1e3a6e" stroke-width="1"/>
+      <line x1="75" y1="129" x2="110" y2="129" stroke="#1e3a6e" stroke-width="0.8"/>
+      <line x1="92" y1="115" x2="92" y2="143" stroke="#1e3a6e" stroke-width="0.8"/>
+      <rect x="75" y="115" width="35" height="28" rx="3" fill="#fde68a" opacity="0.08"/>
+      <rect x="200" y="115" width="35" height="28" rx="3" fill="#0a1a35" stroke="#1e3a6e" stroke-width="1"/>
+      <line x1="200" y1="129" x2="235" y2="129" stroke="#1e3a6e" stroke-width="0.8"/>
+      <line x1="217" y1="115" x2="217" y2="143" stroke="#1e3a6e" stroke-width="0.8"/>
+      <rect x="200" y="115" width="35" height="28" rx="3" fill="#fde68a" opacity="0.08"/>
+      <!-- Roof -->
+      <polygon points="45,108 160,52 275,108" fill="url(#roofG)" stroke="#1e3a5f" stroke-width="1.5"/>
+      <!-- Solar panels on roof (left slope) -->
+      <g transform="rotate(-25, 105, 80)">
+        <rect x="72" y="68" width="68" height="44" rx="3" fill="#162d54" stroke="#2a4a7a" stroke-width="1"/>
+        <line x1="72" y1="83" x2="140" y2="83" stroke="#1e3a6a" stroke-width="0.7"/>
+        <line x1="72" y1="98" x2="140" y2="98" stroke="#1e3a6a" stroke-width="0.7"/>
+        <line x1="89" y1="68" x2="89" y2="112" stroke="#1e3a6a" stroke-width="0.7"/>
+        <line x1="106" y1="68" x2="106" y2="112" stroke="#1e3a6a" stroke-width="0.7"/>
+        <line x1="123" y1="68" x2="123" y2="112" stroke="#1e3a6a" stroke-width="0.7"/>
+        <rect x="74" y="70" width="13" height="11" rx="1" fill="url(#cellHome)"/>
+        <rect x="91" y="70" width="13" height="11" rx="1" fill="url(#cellHome)"/>
+        <rect x="108" y="70" width="13" height="11" rx="1" fill="url(#cellHome)"/>
+        <rect x="125" y="70" width="13" height="11" rx="1" fill="url(#cellHome)"/>
+        <rect x="74" y="85" width="13" height="11" rx="1" fill="url(#cellHome)" opacity="0.9"/>
+        <rect x="91" y="85" width="13" height="11" rx="1" fill="url(#cellHome)" opacity="0.9"/>
+        <rect x="108" y="85" width="13" height="11" rx="1" fill="url(#cellHome)" opacity="0.9"/>
+        <rect x="125" y="85" width="13" height="11" rx="1" fill="url(#cellHome)" opacity="0.9"/>
+      </g>
+      <!-- Energy flow line -->
+      <path d="M265 33 L235 75 L215 105" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.4"/>
+      <!-- kW output label -->
+      <rect x="238" y="68" width="70" height="22" rx="5" fill="rgba(10,22,40,0.85)" stroke="#f5a623" stroke-width="1" opacity="0.95"/>
+      <text x="273" y="78" font-size="8" font-family="DM Sans,sans-serif" fill="#f5a623" text-anchor="middle">SYSTEM OUTPUT</text>
+      <text x="273" y="87" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">5 kW Hybrid</text>
+      <!-- Birds + trees -->
+      <path d="M25 60 Q28 56 31 60" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.3"/>
+      <path d="M35 52 Q38 48 41 52" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.25"/>
+      <!-- Trees -->
+      <ellipse cx="30" cy="150" rx="14" ry="20" fill="#0d4020" opacity="0.7"/>
+      <rect x="28" y="165" width="4" height="12" fill="#071e10" opacity="0.6"/>
+      <ellipse cx="296" cy="148" rx="14" ry="18" fill="#0d4020" opacity="0.7"/>
+      <rect x="294" y="162" width="4" height="12" fill="#071e10" opacity="0.6"/>
+      <!-- Badges -->
+      <rect x="32" y="188" width="72" height="20" rx="4" fill="#f5a623" opacity="0.9"/>
+      <text x="68" y="202" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">1–100 kW</text>
+      <rect x="216" y="188" width="72" height="20" rx="4" fill="rgba(13,148,136,0.85)"/>
+      <text x="252" y="202" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">Turnkey Install</text>
+    </svg>`,
+
+    mounting: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
+      <defs>
+        <linearGradient id="mountBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#0d1e35"/></linearGradient>
+        <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1e2e45"/></linearGradient>
+        <linearGradient id="mountPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e4080"/><stop offset="100%" stop-color="#0d2550"/></linearGradient>
+      </defs>
+      <rect width="320" height="220" fill="url(#mountBg)"/>
+      <!-- Sky + sun -->
+      <rect width="320" height="110" fill="#0a1628"/>
+      <circle cx="270" cy="35" r="20" fill="#f5a623" opacity="0.8"/>
+      <!-- Ground -->
+      <rect x="0" y="158" width="320" height="62" fill="#0a1a28"/>
+      <!-- Concrete footings -->
+      <rect x="40" y="155" width="30" height="15" rx="2" fill="#1e3040" opacity="0.8"/>
+      <rect x="145" y="155" width="30" height="15" rx="2" fill="#1e3040" opacity="0.8"/>
+      <rect x="250" y="155" width="30" height="15" rx="2" fill="#1e3040" opacity="0.8"/>
+      <!-- Main vertical supports -->
+      <rect x="52" y="105" width="8" height="55" rx="2" fill="url(#metalG)"/>
+      <rect x="157" y="95" width="8" height="65" rx="2" fill="url(#metalG)"/>
+      <rect x="262" y="105" width="8" height="55" rx="2" fill="url(#metalG)"/>
+      <!-- Diagonal braces -->
+      <line x1="56" y1="105" x2="80" y2="125" stroke="#2a3a50" stroke-width="3" stroke-linecap="round"/>
+      <line x1="56" y1="125" x2="80" y2="105" stroke="#2a3a50" stroke-width="3" stroke-linecap="round"/>
+      <line x1="161" y1="95" x2="185" y2="115" stroke="#2a3a50" stroke-width="3" stroke-linecap="round"/>
+      <line x1="161" y1="115" x2="185" y2="95" stroke="#2a3a50" stroke-width="3" stroke-linecap="round"/>
+      <line x1="266" y1="105" x2="242" y2="125" stroke="#2a3a50" stroke-width="3" stroke-linecap="round"/>
+      <line x1="266" y1="125" x2="242" y2="105" stroke="#2a3a50" stroke-width="3" stroke-linecap="round"/>
+      <!-- Horizontal rails (2 rails) -->
+      <rect x="30" y="100" width="262" height="7" rx="3" fill="url(#metalG)" stroke="#3a5070" stroke-width="0.8"/>
+      <rect x="30" y="122" width="262" height="7" rx="3" fill="url(#metalG)" stroke="#3a5070" stroke-width="0.8"/>
+      <!-- Panel array on structure (2 panels) -->
+      <!-- Panel 1 -->
+      <rect x="28" y="62" width="124" height="76" rx="5" fill="#162d54" stroke="#2a4a7a" stroke-width="1.5"/>
+      <line x1="28" y1="87" x2="152" y2="87" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="28" y1="112" x2="152" y2="112" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="59" y1="62" x2="59" y2="138" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="90" y1="62" x2="90" y2="138" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="121" y1="62" x2="121" y2="138" stroke="#1e3a6a" stroke-width="0.8"/>
+      <rect x="31" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="62" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="93" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="124" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="31" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="62" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="93" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="124" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="31" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <rect x="62" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <rect x="93" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <rect x="124" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <!-- Panel 2 -->
+      <rect x="168" y="62" width="124" height="76" rx="5" fill="#162d54" stroke="#2a4a7a" stroke-width="1.5"/>
+      <line x1="168" y1="87" x2="292" y2="87" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="168" y1="112" x2="292" y2="112" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="199" y1="62" x2="199" y2="138" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="230" y1="62" x2="230" y2="138" stroke="#1e3a6a" stroke-width="0.8"/>
+      <line x1="261" y1="62" x2="261" y2="138" stroke="#1e3a6a" stroke-width="0.8"/>
+      <rect x="171" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="202" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="233" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="264" y="65" width="26" height="20" rx="2" fill="url(#mountPanel)"/>
+      <rect x="171" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="202" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="233" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="264" y="90" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.9"/>
+      <rect x="171" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <rect x="202" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <rect x="233" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <rect x="264" y="114" width="26" height="20" rx="2" fill="url(#mountPanel)" opacity="0.8"/>
+      <!-- Bolts highlight -->
+      <circle cx="56" cy="104" r="3" fill="#4a6080" stroke="#5a7090" stroke-width="0.8"/>
+      <circle cx="161" cy="94" r="3" fill="#4a6080" stroke="#5a7090" stroke-width="0.8"/>
+      <circle cx="266" cy="104" r="3" fill="#4a6080" stroke="#5a7090" stroke-width="0.8"/>
+      <!-- Badges -->
+      <rect x="32" y="175" width="72" height="20" rx="4" fill="#f5a623" opacity="0.9"/>
+      <text x="68" y="189" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="#0a1628" text-anchor="middle">150 km/h Wind</text>
+      <rect x="216" y="175" width="72" height="20" rx="4" fill="rgba(13,148,136,0.85)"/>
+      <text x="252" y="189" font-size="10" font-family="DM Sans,sans-serif" font-weight="700" fill="white" text-anchor="middle">HDG Aluminum</text>
+    </svg>`
+  };
+
+  // DATA
+  const products = [
+    {svg:'panel', tag:'Panels', name:'Monocrystalline Solar Panels', desc:'High-efficiency panels delivering 22%+ conversion rates, designed for Indian weather with anti-reflective coating and 25-year warranty.', specs:['550W – 650W','25-yr Warranty','Anti-PID']},
+    {svg:'inverter', tag:'Inverters', name:'Hybrid Grid-Tie Inverters', desc:'Smart inverters with MPPT tracking, WiFi monitoring, and seamless grid-switching. Compatible with all battery types.', specs:['3–10 kW','99% MPPT','WiFi Monitor']},
+    {svg:'battery', tag:'Storage', name:'Lithium LiFePO4 Batteries', desc:'Deep-cycle batteries with 6000+ charge cycles, BMS protection, and real-time capacity monitoring via app.', specs:['10–50 kWh','6000 Cycles','BMS Protected']},
+    {svg:'pump', tag:'Pumps', name:'Solar Water Pumps', desc:'AC/DC submersible and surface pumps from 0.5 HP to 15 HP. MNRE-approved for farm irrigation and drinking water.', specs:['0.5–15 HP','MNRE Approved','AC/DC']},
+    {svg:'streetlight', tag:'Lighting', name:'Solar Street Lights', desc:'All-in-one integrated LED street lights with motion sensors, dusk-to-dawn operation, and 5-year performance guarantee.', specs:['20W – 100W','Motion Sensor','IP66 Rated']},
+    {svg:'heater', tag:'Heating', name:'Solar Water Heaters', desc:'Evacuated tube collectors with 100L–500L capacity. Save up to 80% on water heating bills year-round.', specs:['100–500 L','80% Savings','ETC Type']},
+    {svg:'homesystem', tag:'Systems', name:'Solar Home Systems', desc:'Complete off-grid and on-grid home solutions sized from 1 kW to 100 kW. Turnkey installation included.', specs:['1–100 kW','On/Off Grid','Turnkey']},
+    {svg:'mounting', tag:'Structures', name:'Mounting Structures', desc:'Hot-dip galvanized and anodized aluminum mounts for rooftop, ground, and carport installations. Wind-tested up to 150 km/h.', specs:['HDG Steel','150 km/h Wind','All Roof Types']},
+  ];
+
+  const services = [
+    {icon:'fa-magnifying-glass-location',title:'Site Survey & Assessment',desc:'Our engineers conduct a detailed on-site feasibility study, analyzing roof structure, shading, load requirements, and sunlight hours.',steps:['Roof load analysis','Shading assessment','Energy audit']},
+    {icon:'fa-solar-panel',title:'Solar Installation',desc:'Professional installation by MNRE-certified engineers following IS/IEC standards, completed within 2–5 days depending on system size.',steps:['Panel & inverter install','Wiring & earthing','System commissioning']},
+    {icon:'fa-network-wired',title:'Net Metering Assistance',desc:'End-to-end support for DISCOM net metering application, documentation, inspection, and bidirectional meter installation.',steps:['Application filing','DISCOM coordination','Meter installation']},
+    {icon:'fa-wrench',title:'Maintenance & AMC',desc:'Annual Maintenance Contracts with scheduled inspections, panel cleaning, inverter health checks, and priority breakdown support.',steps:['Quarterly servicing','Remote monitoring','Priority response']},
+    {icon:'fa-arrow-up-right-dots',title:'System Upgrades',desc:'Expand your existing solar system with additional panels, battery storage, or upgrade to a hybrid inverter for better performance.',steps:['Compatibility check','Load expansion','Battery add-on']},
+    {icon:'fa-comments',title:'Free Consultation',desc:'Talk to our experts about your energy goals. Get a customized proposal with ROI analysis, subsidy details, and financing options.',steps:['Load calculation','Subsidy guidance','Financing options']},
+  ];
+
+  const whyUs = [
+    {icon:'fa-certificate',title:'Certified Products',desc:'All products are BIS, IEC, and MNRE approved. We partner only with Tier-1 global manufacturers.'},
+    {icon:'fa-helmet-safety',title:'Expert Engineers',desc:'50+ MNRE-certified solar engineers with hands-on experience across residential and commercial projects.'},
+    {icon:'fa-tags',title:'Affordable Pricing',desc:'Competitive pricing with subsidy assistance, zero-cost EMI, and transparent quotations. No hidden charges.'},
+    {icon:'fa-headset',title:'24/7 Support',desc:'Round-the-clock customer support via phone, WhatsApp, and remote system monitoring portal.'},
+    {icon:'fa-shield-halved',title:'Warranty Protection',desc:'25-year panel performance warranty, 10-year product warranty, and 5-year workmanship guarantee.'},
+    {icon:'fa-rocket',title:'Fast Installation',desc:'Most residential systems installed within 2–3 working days. Same-week installation available for urgent requests.'},
+  ];
+
+  const gallery = [
+    {icon:'fa-building',label:'10 kW Commercial Rooftop, Hyderabad',desc:'A 10 kW on-grid system installed at a commercial complex, delivering ₹18,000 monthly savings.'},
+    {icon:'fa-house',label:'5 kW Residential, Bengaluru',desc:'Hybrid 5 kW system with 10 kWh battery backup for a 3BHK home.'},
+    {icon:'fa-industry',label:'50 kW Industrial Plant, Pune',desc:'50 kW ground-mount system powering a manufacturing facility.'},
+    {icon:'fa-tractor',label:'Farm Solar Pump, Kurnool',desc:'7.5 HP solar water pump for 8-acre agriculture, eliminating diesel costs.'},
+    {icon:'fa-road',label:'Solar Street Lights, Smart City Project',desc:'500 solar street lights installed across a smart city township.'},
+    {icon:'fa-school',label:'Solar School, Andhra Pradesh',desc:'15 kW system powering a rural school with 8 kWh battery storage.'},
+  ];
+
+  const testimonials = [
+    {name:'Rajesh Kumar',role:'Homeowner, Hyderabad',init:'RK',stars:5,text:'SolarNova transformed our electricity bills from ₹8,500 to virtually zero. The installation was swift, the team was professional, and their after-sales support is exceptional. Highly recommend!'},
+    {name:'Priya Sharma',role:'Business Owner, Bengaluru',init:'PS',stars:5,text:'Installed a 25 kW system for my textile factory. ROI achieved in just 3.5 years and savings of ₹2.2 lakhs annually. The net metering assistance was seamless.'},
+    {name:'Mohammed Farooq',role:'Farmer, Kurnool',init:'MF',stars:5,text:'The solar pump eliminated my monthly diesel expense of ₹12,000. My fields get water even on cloudy days. Truly a life-changing investment!'},
+    {name:'Anita Reddy',role:'Apartment Complex, Vizag',init:'AR',stars:5,text:'SolarNova installed a 30 kW common-area system for our 120-flat complex. Maintenance charges dropped by 40%. Excellent quality and service.'},
+    {name:'Suresh Naidu',role:'Hotel Owner, Mysore',init:'SN',stars:5,text:'The solar water heaters and 20 kW rooftop system have dramatically cut our operational costs. The team handled every government subsidy paper for us.'},
+    {name:'Divya Krishnan',role:'IT Professional, Chennai',init:'DK',stars:5,text:'Got a 3 kW hybrid system with battery backup. No more power cut issues during monsoon season. The monitoring app is fantastic — real-time generation data at my fingertips!'},
+  ];
+
+  // RENDER PRODUCTS
+  const pg = document.getElementById('productsGrid');
+  products.forEach((p,i) => {
+    const d = document.createElement('div');
+    d.className = 'product-card reveal';
+    d.style.transitionDelay = (i*0.08)+'s';
+    const specs = p.specs.map(s=>`<span class="spec-pill">${s}</span>`).join('');
+    d.innerHTML = `<div class="product-img">${productSVGs[p.svg]}<div class="product-img-shine"></div></div><div class="product-body"><span class="product-tag">${p.tag}</span><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-specs">${specs}</div><button class="btn-learn">Learn More <i class="fa-solid fa-arrow-right"></i></button></div>`;
+    pg.appendChild(d);
+  });
+
+  // RENDER SERVICES
+  const sg = document.getElementById('servicesGrid');
+  services.forEach((s,i) => {
+    const d = document.createElement('div');
+    d.className = 'service-card reveal';
+    d.style.transitionDelay = (i*0.08)+'s';
+    d.innerHTML = `<div class="service-icon"><i class="fa-solid ${s.icon}"></i></div><div class="service-title">${s.title}</div><div class="service-desc">${s.desc}</div><div class="service-steps">${s.steps.map(st=>`<div class="service-step"><i class="fa-solid fa-check-circle"></i>${st}</div>`).join('')}</div>`;
+    sg.appendChild(d);
+  });
+
+  // RENDER WHY
+  const wg = document.getElementById('whyGrid');
+  whyUs.forEach((w,i) => {
+    const d = document.createElement('div');
+    d.className = 'why-card reveal';
+    d.style.transitionDelay = (i*0.08)+'s';
+    d.innerHTML = `<div class="why-icon-wrap"><i class="fa-solid ${w.icon}"></i></div><div class="why-title">${w.title}</div><div class="why-desc">${w.desc}</div>`;
+    wg.appendChild(d);
+  });
+
+  // RENDER GALLERY
+  const gg = document.getElementById('galleryGrid');
+  gallery.forEach((g,i) => {
+    const d = document.createElement('div');
+    d.className = 'gallery-item zoom-in';
+    d.style.transitionDelay = (i*0.1)+'s';
+    d.setAttribute('data-idx',i);
+    d.innerHTML = `<div class="gallery-content"><div class="gallery-icon"><i class="fa-solid ${g.icon}"></i></div><div class="gallery-label">${g.label}</div></div><div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>`;
+    d.onclick = () => openLightbox(i);
+    gg.appendChild(d);
+  });
+
+  // LIGHTBOX
+  function openLightbox(i) {
+    const g = gallery[i];
+    document.getElementById('lbIcon').innerHTML = `<i class="fa-solid ${g.icon}"></i>`;
+    document.getElementById('lbTitle').textContent = g.label;
+    document.getElementById('lbDesc').textContent = g.desc;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if(e.target === this) closeLightbox();
+  });
+
+  // RENDER TESTIMONIALS
+  const tt = document.getElementById('testimonialTrack');
+  const td = document.getElementById('sliderDots');
+  testimonials.forEach((t,i) => {
+    const card = document.createElement('div');
+    card.className = 'testimonial-card';
+    card.innerHTML = `<div class="tcard"><div class="tcard-top"><div class="tcard-avatar">${t.init}</div><div class="tcard-info"><div class="tcard-name">${t.name}</div><div class="tcard-role">${t.role}</div></div><div class="tcard-quote-icon"><i class="fa-solid fa-quote-right"></i></div></div><div class="tcard-stars">${'<i class="fa-solid fa-star"></i>'.repeat(t.stars)}</div><p class="tcard-text">"${t.text}"</p></div>`;
+    tt.appendChild(card);
+    const dot = document.createElement('div');
+    dot.className = 'dot'+(i===0?' active':'');
+    dot.onclick = () => goToSlide(i);
+    td.appendChild(dot);
+  });
+
+  let currentSlide = 0;
+  let slidesVisible = 3;
+  let autoSlide;
+
+  function getVisible() {
+    return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+  }
+
+  function updateSlider() {
+    slidesVisible = getVisible();
+    const maxSlide = testimonials.length - slidesVisible;
+    if(currentSlide > maxSlide) currentSlide = maxSlide;
+    tt.style.transform = `translateX(-${currentSlide * (100/slidesVisible)}%)`;
+    tt.querySelectorAll('.testimonial-card').forEach(c => c.style.minWidth = (100/slidesVisible)+'%');
+    td.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===currentSlide));
+  }
+
+  function slideTestimonials(dir) {
+    const max = testimonials.length - getVisible();
+    currentSlide = Math.max(0, Math.min(max, currentSlide + dir));
+    updateSlider();
+    resetAutoSlide();
+  }
+
+  function goToSlide(i) {
+    currentSlide = i;
+    updateSlider();
+    resetAutoSlide();
+  }
+
+  function resetAutoSlide() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => slideTestimonials(1), 4500);
+  }
+
+  updateSlider();
+  resetAutoSlide();
+  window.addEventListener('resize', updateSlider);
+
+  // SCROLL PROGRESS
+  window.addEventListener('scroll', () => {
+    const sp = document.getElementById('scroll-progress');
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    sp.style.width = pct + '%';
+    // Back to top
+    document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 400);
+    // Sticky nav
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // SCROLL REVEAL (Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+        // counter animation
+        e.target.querySelectorAll('[data-count]').forEach(el => animateCount(el));
+      }
+    });
+  }, {threshold:0.12});
+
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.zoom-in').forEach(el => observer.observe(el));
+
+  // Also observe stat counters
+  document.querySelectorAll('.stat-card').forEach(el => observer.observe(el));
+  document.querySelectorAll('.hero-stat').forEach(el => {
+    el.querySelectorAll('[data-count]').forEach(c => setTimeout(() => animateCount(c), 1200));
+  });
+
+  function animateCount(el) {
+    if(el.dataset.animated) return;
+    el.dataset.animated = '1';
+    const target = parseInt(el.dataset.count);
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let cur = 0;
+    const timer = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur).toLocaleString('en-IN') + (el.dataset.count === '98' ? '%' : '+');
+      if(cur >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  // THEME TOGGLE
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  let dark = false;
+  themeToggle.addEventListener('click', () => {
+    dark = !dark;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+    themeIcon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+  hamburger.addEventListener('keydown', e => { if(e.key==='Enter') hamburger.click(); });
+
+  // FORM VALIDATION
+  function submitForm() {
+    const name = document.getElementById('fname');
+    const email = document.getElementById('femail');
+    const phone = document.getElementById('fphone');
+    const msg = document.getElementById('fmsg');
+    let valid = true;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRe = /^[\d\s\+\-]{7,15}$/;
+
+    [[name,'fg-name',v=>v.length>1],[email,'fg-email',v=>emailRe.test(v)],[phone,'fg-phone',v=>phoneRe.test(v)],[msg,'fg-msg',v=>v.length>4]].forEach(([el,fg,check]) => {
+      const g = document.getElementById(fg);
+      const ok = check(el.value.trim());
+      g.classList.toggle('has-error',!ok);
+      el.classList.toggle('error',!ok);
+      if(!ok) valid = false;
+    });
+
+    if(valid) {
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  }
+
+  // LOADER
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hide'), 1200);
+  });
+
+  // SMOOTH SCROLL for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+</script>
+</body>
+</html>
